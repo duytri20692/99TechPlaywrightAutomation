@@ -1,0 +1,156 @@
+{
+  "name": "playwright-automation",
+  "version": "1.0.0",
+  "description": "Comprehensive Playwright test automation framework with multi-environment support",
+  "private": true,
+  "author": "Tri Nguyen",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "scripts": {
+    "// === ALL ENVIRONMENTS ===": "",
+    "test": "playwright test",
+    "test:dev": "cross-env ENV=dev playwright test",
+    "test:staging": "cross-env ENV=staging playwright test",
+    "test:prod": "cross-env ENV=prod playwright test",
+    
+    "// === SMOKE TESTS ===": "",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:smoke:dev": "cross-env ENV=dev playwright test --grep @smoke",
+    "test:smoke:staging": "cross-env ENV=staging playwright test --grep @smoke",
+    "test:smoke:prod": "cross-env ENV=prod playwright test --grep @smoke",
+    
+    "// === REGRESSION TESTS ===": "",
+    "test:regression": "playwright test --grep @regression",
+    "test:regression:dev": "cross-env ENV=dev playwright test --grep @regression",
+    "test:regression:staging": "cross-env ENV=staging playwright test --grep @regression",
+    "test:regression:prod": "cross-env ENV=prod playwright test --grep @regression",
+    
+    "// === UI TESTS ===": "",
+    "test:ui": "playwright test --grep @ui",
+    "test:ui:dev": "cross-env ENV=dev playwright test --grep @ui",
+    "test:ui:staging": "cross-env ENV=staging playwright test --grep @ui",
+    "test:ui:prod": "cross-env ENV=prod playwright test --ui --grep @ui",
+    
+    "// === API TESTS ===": "",
+    "test:api": "playwright test --grep @api",
+    "test:api:dev": "cross-env ENV=dev playwright test --grep @api",
+    "test:api:staging": "cross-env ENV=staging playwright test --grep @api",
+    "test:api:prod": "cross-env ENV=prod playwright test --grep @api",
+
+    "// === LOAD TESTS ===": "",
+    "test:load": "playwright test --grep @load",
+    "test:load:dev": "cross-env ENV=dev playwright test --grep @load",
+    "test:load:staging": "cross-env ENV=staging playwright test --grep @load",
+    "test:load:prod": "cross-env ENV=prod playwright test --grep @load",
+    
+    "// === VISUAL TESTS ===": "",
+    "test:visual": "playwright test --grep @visual",
+    "test:visual:dev": "cross-env ENV=dev playwright test --grep @visual",
+    "test:visual:staging": "cross-env ENV=staging playwright test --grep @visual",
+    "test:visual:prod": "cross-env ENV=prod playwright test --grep @visual",
+    
+    "// === MOBILE TESTS ===": "",
+    "test:mobile": "playwright test --grep @mobile",
+    "test:mobile:dev": "cross-env ENV=dev playwright test --grep @mobile",
+    "test:mobile:staging": "cross-env ENV=staging playwright test --grep @mobile",
+    "test:mobile:prod": "cross-env ENV=prod playwright test --grep @mobile",
+    
+    "// === AUTHENTICATION TESTS ===": "",
+    "test:auth": "playwright test --grep @auth",
+    "test:auth:dev": "cross-env ENV=dev playwright test --grep @auth",
+    "test:auth:staging": "cross-env ENV=staging playwright test --grep @auth",
+    "test:auth:prod": "cross-env ENV=prod playwright test --grep @auth",
+    
+    "// === CART TESTS ===": "",
+    "test:cart": "playwright test --grep @cart",
+    "test:cart:dev": "cross-env ENV=dev playwright test --grep @cart",
+    "test:cart:staging": "cross-env ENV=staging playwright test --grep @cart",
+    "test:cart:prod": "cross-env ENV=prod playwright test --grep @cart",
+    
+    "// === CRITICAL TESTS ===": "",
+    "test:critical": "playwright test --grep @critical",
+    "test:critical:dev": "cross-env ENV=dev playwright test --grep @critical",
+    "test:critical:staging": "cross-env ENV=staging playwright test --grep @critical",
+    "test:critical:prod": "cross-env ENV=prod playwright test --grep @critical",
+    
+    "// === HEADED & DEBUG ===": "",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:debug:dev": "cross-env ENV=dev playwright test --debug",
+    "test:trace": "playwright test --trace on",
+    "test:trace:dev": "cross-env ENV=dev playwright test --trace on",
+    
+    "// === PARALLEL & WORKERS ===": "",
+    "test:parallel": "playwright test --workers=4",
+    "test:sequential": "playwright test --workers=1",
+    "test:parallel:dev": "cross-env ENV=dev playwright test --workers=4",
+    
+    "// === SPECIFIC BROWSERS ===": "",
+    "test:chrome": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:all-browsers": "playwright test --project=chromium --project=firefox --project=webkit",
+    
+    "// === RETRIES & FLAKY TESTS ===": "",
+    "test:retry": "playwright test --retries=2",
+    "test:retry:dev": "cross-env ENV=dev playwright test --retries=2",
+    "test:flaky": "playwright test --grep @flaky --retries=3",
+    
+    "// === REPORTS ===": "",
+    "report": "playwright show-report reports/html",
+    "report:open": "playwright show-report reports/html",
+    "report:html": "playwright show-report",
+    "report:json": "playwright test --reporter=json",
+    "report:junit": "playwright test --reporter=junit",
+    
+    "// === CODE QUALITY ===": "",
+    "typecheck": "tsc --noEmit",
+    "typecheck:watch": "tsc --noEmit --watch",
+    "build": "tsc",
+    
+    "// === UTILITIES ===": "",
+    "clean": "npm run clean:reports && npm run clean:results && npm run clean:cache",
+    "clean:reports": "pwsh -Command \"if (Test-Path reports) { Remove-Item -Path reports/* -Recurse -Force -ErrorAction SilentlyContinue }\"",
+    "clean:results": "pwsh -Command \"if (Test-Path test-results) { Remove-Item -Path test-results/* -Recurse -Force -ErrorAction SilentlyContinue }\"",
+    "clean:cache": "pwsh -Command \"if (Test-Path .playwright) { Remove-Item -Path .playwright/.cache -Recurse -Force -ErrorAction SilentlyContinue }\"",
+    "clean:all": "npm run clean && pwsh -Command \"if (Test-Path node_modules) { Remove-Item -Path node_modules -Recurse -Force }\"",
+    
+    "// === PLAYWRIGHT MANAGEMENT ===": "",
+    "playwright:install": "playwright install",
+    "playwright:install:deps": "playwright install-deps",
+    "playwright:codegen": "playwright codegen",
+    "playwright:codegen:dev": "cross-env ENV=dev playwright codegen",
+    "playwright:update": "npm install @playwright/test@latest",
+    
+    "// === DEMOS & EXAMPLES ===": "",
+    "demo:logger": "ts-node src/examples/loggerDemo.ts",
+    "demo:retry": "ts-node src/examples/retryManagerDemo.ts",
+    "demo:report": "ts-node src/examples/reportManagerDemo.ts",
+    
+    "// === CI/CD ===": "",
+    "ci:test": "playwright test --reporter=html,json,junit",
+    "ci:test:smoke": "playwright test --grep @smoke --reporter=html,json,junit",
+    "ci:test:regression": "playwright test --grep @regression --reporter=html,json,junit"
+  },
+  "keywords": [
+    "playwright",
+    "automation",
+    "testing",
+    "e2e",
+    "test-automation",
+    "ui-testing",
+    "api-testing",
+    "typescript"
+  ],
+  "devDependencies": {
+    "@playwright/test": "^1.43.0",
+    "@types/node": "^20.11.0",
+    "cross-env": "^10.1.0",
+    "dotenv": "^16.4.5",
+    "typescript": "^5.4.0",
+    "xlsx": "^0.18.5"
+  }
+}

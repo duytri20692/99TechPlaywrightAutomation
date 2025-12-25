@@ -1,0 +1,39 @@
+{
+  "framework": {
+    "name": "QA Automation Framework",
+    "language": "TypeScript",
+    "testRunner": "Playwright"
+  },
+
+  "timeouts": {
+    "pageLoad": 30000,
+    "api": 20000,
+    "assertion": 10000
+  },
+
+  "retryPolicy": {
+    "maxRetries": 2,
+    "retryOn": ["timeout", "network", "flaky"]
+  },
+
+  "execution": {
+    "parallel": true,
+    "failFast": false,
+    "randomizeTests": false
+  },
+
+  "reporting": {
+    "html": true,
+    "json": true,
+    "logs": true,
+    "video": true,
+    "trace": true,
+    "screenshots": "on-failure"
+  },
+
+  "healthCheck": {
+    "enabled": true,
+    "endpoint": "/health",
+    "timeout": 5000
+  }
+}

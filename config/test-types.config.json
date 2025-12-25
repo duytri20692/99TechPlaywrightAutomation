@@ -1,0 +1,39 @@
+{
+  "ui": {
+    "enabled": true,
+    "basePath": "src/tests/ui",
+    "timeout": 30000,
+    "tags": ["@ui"]
+  },
+
+  "api": {
+    "enabled": true,
+    "basePath": "src/tests/api",
+    "timeout": 20000,
+    "methods": ["GET", "POST", "PUT", "DELETE"],
+    "tags": ["@api"]
+  },
+
+  "mobile": {
+    "enabled": true,
+    "basePath": "src/tests/mobile",
+    "platforms": ["android", "ios"],
+    "tags": ["@mobile"]
+  },
+
+  "load": {
+    "enabled": true,
+    "tool": "k6",
+    "basePath": "src/tests/load",
+    "vus": 50,
+    "duration": "1m",
+    "tags": ["@load"]
+  },
+
+  "visual": {
+    "enabled": true,
+    "basePath": "src/tests/visual",
+    "threshold": 0.1,
+    "tags": ["@visual"]
+  }
+}

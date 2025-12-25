@@ -1,0 +1,36 @@
+{
+  "browsers": {
+    "chromium": {
+      "enabled": true,
+      "headless": true,
+      "viewport": { "width": 1280, "height": 720 }
+    },
+    "firefox": {
+      "enabled": true,
+      "headless": true,
+      "viewport": { "width": 1280, "height": 720 }
+    },
+    "webkit": {
+      "enabled": true,
+      "headless": true,
+      "viewport": { "width": 1280, "height": 720 }
+    },
+    "edge": {
+      "enabled": true,
+      "channel": "msedge",
+      "headless": true,
+      "viewport": { "width": 1280, "height": 720 }
+    }
+  },
+
+  "mobileWeb": {
+    "android": {
+      "device": "Pixel 5",
+      "browser": "Chrome"
+    },
+    "ios": {
+      "device": "iPhone 14",
+      "browser": "Safari"
+    }
+  }
+}
